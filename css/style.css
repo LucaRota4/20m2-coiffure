@@ -1,0 +1,134 @@
+/* 20m² Coiffure — feuille de style unique, sans dépendance */
+@font-face{font-family:"Jost";src:url("../fonts/jost.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --creme:#F4E9DE; --beige:#ECD9C8; --taupe:#C9AB94; --chocolat:#4A3228; --noir:#1A1A1A;
+  /* Texte discret : noir à 72 % sur beige/crème reste > 7:1 */
+  --muted:#4d4540;
+  --titres:"Jost",system-ui,sans-serif; --texte:"Inter",system-ui,sans-serif;
+  --max:68rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--beige);color:var(--noir);font:400 1.0625rem/1.7 var(--texte);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--chocolat);text-underline-offset:.2em}
+a:hover{color:var(--noir)}
+:focus-visible{outline:2px solid var(--chocolat);outline-offset:3px}
+.wrap{width:min(100% - 3rem,var(--max));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--chocolat);color:var(--creme);padding:.6rem 1rem;z-index:100}
+.skip:focus{left:0}
+
+/* Petites capitales espacées, comme « COIFFURE » dans le logo */
+.caps{font:400 .8rem/1.4 var(--titres);letter-spacing:.32em;text-transform:uppercase;color:var(--chocolat)}
+h1,h2,h3{font-family:var(--titres);font-weight:300;line-height:1.15;margin:0;color:var(--chocolat)}
+h2{font-size:clamp(2rem,4.5vw,3rem);letter-spacing:.01em}
+.logo-img{mix-blend-mode:multiply} /* le blanc du JPG disparaît sur le beige */
+
+/* En-tête */
+header.top{position:sticky;top:0;z-index:50;background:var(--beige);border-bottom:1px solid rgba(201,171,148,.5)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:4rem}
+header.top .brand img{height:2.9rem;width:2.9rem}
+nav ul{display:flex;gap:1.75rem;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font:400 .75rem/1 var(--titres);letter-spacing:.24em;text-transform:uppercase;color:var(--noir);padding:.6rem 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--chocolat)}
+
+/* Hero : dégradé radial flou vers un centre taupe + grain léger */
+.hero{position:relative;min-height:min(calc(100svh - 4rem),52rem);isolation:isolate;display:grid;place-items:center;text-align:center;padding:4rem 0;overflow:hidden;
+  background:radial-gradient(ellipse 55% 60% at 50% 55%,#C4A38B 0%,rgba(201,171,148,.75) 35%,rgba(236,217,200,0) 100%),var(--beige)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .5 0 0 0 0 .45 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .logo-img{width:min(15rem,60vw);margin:0 auto 2rem}
+.hero h1{font-size:clamp(1rem,2.2vw,1.2rem);font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--noir)}
+.hero p.lead{max-width:32rem;margin:1.5rem auto 2.5rem;color:var(--noir)}
+.btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.8rem;border:1px solid var(--chocolat);color:var(--chocolat);text-decoration:none;font:400 .78rem/1 var(--titres);letter-spacing:.24em;text-transform:uppercase;transition:background .2s,color .2s}
+.btn:hover{background:var(--chocolat);color:var(--creme)}
+.btn.plein{background:var(--chocolat);color:var(--creme)}
+.btn.plein:hover{background:var(--noir);border-color:var(--noir)}
+.btn svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.6}
+
+/* Sections */
+section{padding:clamp(4rem,9vw,7.5rem) 0}
+section.clair{background:var(--creme)}
+.head{margin-bottom:3rem}
+.head .caps{display:block;margin-bottom:.9rem}
+.sep{width:3rem;height:1px;background:var(--taupe);border:0;margin:1.5rem 0 0}
+
+/* Prestations */
+.note-fictif{display:inline-block;margin:0 0 2rem;padding:.4rem .9rem;border:1px dashed var(--chocolat);font-size:.85rem;color:var(--chocolat)}
+.presta{display:grid;gap:3rem 5rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.presta h3{font-size:1.15rem;font-weight:400;letter-spacing:.24em;text-transform:uppercase;padding-bottom:.9rem;border-bottom:1px solid var(--taupe);margin-bottom:.4rem}
+.presta ul{list-style:none;margin:0;padding:0}
+.presta li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid rgba(201,171,148,.35)}
+.presta li span:last-child{font-family:var(--titres);white-space:nowrap}
+.presta small{display:block;color:var(--muted);font-size:.85rem;line-height:1.4}
+
+
+/* À propos / contact */
+.deux{display:grid;gap:3rem 6rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));align-items:start}
+.a-completer{background:rgba(74,50,40,.08);border-left:3px solid var(--chocolat);padding:.15em .5em;font-weight:500;color:var(--chocolat)}
+dl{margin:0}
+dt{margin-top:1.6rem}
+dd{margin:.35rem 0 0}
+address{font-style:normal}
+.paiement{font-size:.9rem;color:var(--muted);margin-top:1.6rem}
+
+footer{background:var(--chocolat);color:var(--creme);padding:3rem 0;text-align:center}
+footer .logo-wrap{display:inline-block;background:var(--creme);padding:.4rem;margin-bottom:1.2rem}
+footer .logo-wrap img{height:5rem;width:5rem}
+footer a{color:var(--creme)}
+footer p{margin:.3rem 0;font-size:.9rem}
+
+/* Mentions légales */
+.legal{padding:4rem 0 6rem;max-width:44rem}
+.legal h1{font-size:2.4rem;margin-bottom:2rem}
+.legal h2{font-size:1.3rem;margin:2.2rem 0 .6rem;font-weight:400}
+
+@media (max-width:720px){
+  nav ul{gap:1rem}
+  nav li.opt{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.btn.insta{text-transform:none;letter-spacing:.08em;font-size:.95rem}
+
+/* Galerie + lightbox */
+.galerie{display:grid;gap:.75rem;grid-template-columns:repeat(2,1fr)}
+@media (min-width:720px){.galerie{grid-template-columns:repeat(3,1fr);gap:1rem}}
+.vignette{padding:0;border:0;background:var(--taupe);cursor:zoom-in;aspect-ratio:4/5;overflow:hidden;display:block}
+.vignette img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.vignette:hover img{transform:scale(1.04)}
+dialog#lightbox{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;color:var(--creme)}
+dialog#lightbox[open]{display:grid;grid-template-columns:3.5rem 1fr 3.5rem;grid-template-rows:1fr auto;align-items:center}
+dialog#lightbox::backdrop{background:rgba(26,26,26,.92)}
+.lb-img{grid-column:2;display:grid;place-items:center;height:100%;padding:3.5rem 0 0;min-height:0}
+.lb-img img{max-height:calc(100dvh - 8rem);width:auto;max-width:100%;object-fit:contain}
+.lb-prev,.lb-next,.lb-close{background:none;border:0;color:var(--creme);font-size:2.4rem;line-height:1;cursor:pointer;padding:.5rem;height:3.5rem}
+.lb-prev{grid-column:1;grid-row:1}.lb-next{grid-column:3;grid-row:1}
+.lb-close{position:absolute;top:.5rem;right:.5rem}
+.lb-count{grid-column:2;text-align:center;margin:0 0 1rem;font-size:.85rem;letter-spacing:.2em}
+.lb-prev:hover,.lb-next:hover,.lb-close:hover{color:var(--taupe)}
+
+/* Cadre ouvert (motif du logo) */
+.cadre{position:relative;aspect-ratio:4/5;display:grid;place-items:center;text-align:center;color:var(--chocolat);font-size:.85rem;margin:1.2rem;
+  background:radial-gradient(circle at 50% 50%,rgba(201,171,148,.9),rgba(236,217,200,.5))}
+.cadre::before,.cadre::after{content:"";position:absolute;width:70%;height:70%;border:1px solid var(--chocolat);pointer-events:none}
+.cadre::before{top:-1.2rem;left:-1.2rem;border-right:0;border-bottom:0}
+.cadre::after{bottom:-1.2rem;right:-1.2rem;border-left:0;border-top:0}
+
+/* Apparition douce (seulement si JS actif) */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}.vignette img{transition:none}}
+
+/* Mobile 360 px */
+@media (max-width:560px){
+  .wrap{width:min(100% - 2.5rem,var(--max))}
+  nav ul{gap:1rem}
+  nav a{font-size:.68rem;letter-spacing:.16em}
+  header.top .brand img{height:2.6rem;width:2.6rem}
+  .btn{padding:.8rem 1.3rem;font-size:.72rem;letter-spacing:.2em}
+  .hero{padding:3rem 0}
+}
