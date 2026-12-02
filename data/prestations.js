@@ -35,7 +35,7 @@ window.PRESTATIONS = {
     { titre: "Homme & enfant", note: "(shampoing inclus)", items: [
       { nom: "Coupe homme", prix: "28" },
       { nom: "Coupe enfant jusqu'à 12 ans", prix: "25" },
-      { nom: "Coupe fille entre 12 et 16 ans", prix: "43" },
+      { nom: "Coupe fille entre 12 et 14 ans", prix: "43" },
       { nom: "Coupe garçon entre 12 et 16 ans", prix: "25" }
     ]}
   ]
