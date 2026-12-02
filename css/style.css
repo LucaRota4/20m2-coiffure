@@ -150,4 +150,4 @@ header.top .brand{flex:none}
 
 .paiement-prix{margin:0 0 2.5rem;font-family:var(--titres);letter-spacing:.1em;font-size:1.2rem}
 .paiement-prix[hidden]{display:none}
-.intro-galerie{max-width:34rem;margin:0 0 2.5rem;font-size:1.15rem}
+.intro-galerie{max-width:40rem;margin:0 0 2.5rem;font-size:1.15rem}
