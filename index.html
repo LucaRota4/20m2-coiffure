@@ -34,6 +34,10 @@
     "addressRegion": "NE",
     "addressCountry": "CH"
   },
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "08:30", "closes": "18:30"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "12:00"}
+  ],
   "paymentAccepted": "Espèces, Twint",
   "sameAs": ["https://www.instagram.com/20m2_coiffure/"]
 }
@@ -129,7 +133,15 @@
           <dt class="caps">Téléphone</dt>
           <dd><a href="tel:+41791561124">079 156 11 24</a></dd>
           <dt class="caps">Horaires</dt>
-          <dd><span class="a-completer">[HORAIRES]</span></dd>
+          <dd><table class="horaires"><tbody>
+            <tr><th scope="row">Lundi</th><td>Fermé</td></tr>
+            <tr><th scope="row">Mardi</th><td>08:30–18:30</td></tr>
+            <tr><th scope="row">Mercredi</th><td>08:30–18:30</td></tr>
+            <tr><th scope="row">Jeudi</th><td>08:30–18:30</td></tr>
+            <tr><th scope="row">Vendredi</th><td>08:30–18:30</td></tr>
+            <tr><th scope="row">Samedi</th><td>08:30–12:00</td></tr>
+            <tr><th scope="row">Dimanche</th><td>Fermé</td></tr>
+          </tbody></table></dd>
         </dl>
         <!-- E-mail : [E-MAIL] — non fourni, aucune ligne affichée -->
         <p class="paiement">Paiement : espèces ou Twint</p>
