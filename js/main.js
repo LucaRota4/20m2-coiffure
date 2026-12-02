@@ -22,6 +22,9 @@
   var P = window.PRESTATIONS, root = document.getElementById("prestations-liste");
   if (P && root) {
     document.getElementById("note-fictif").hidden = !P.fictif;
+    [["note-prix", P.intro], ["paiement-prix", P.paiement]].forEach(function (x) {
+      var n = document.getElementById(x[0]); n.textContent = x[1] || ""; n.hidden = !x[1];
+    });
     P.categories.forEach(function (cat) {
       var col = el("div", "reveal");
       col.appendChild(el("h3", "", cat.titre));

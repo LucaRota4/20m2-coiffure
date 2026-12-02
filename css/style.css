@@ -147,3 +147,7 @@ header.top.open .burger span:nth-child(3){transform:translateY(-.5rem) rotate(-4
 header.top .brand{flex:none}
 .note-cat{margin:1rem 0 0;color:var(--muted)}
 .note-fictif[hidden]{display:none}
+
+.note-prix{margin:0 0 2rem;color:var(--muted);font-size:.85rem}
+.paiement-prix{margin:3rem 0 0;padding-top:1.5rem;border-top:1px solid rgba(201,171,148,.5);font-family:var(--titres);letter-spacing:.12em;font-size:1rem}
+.note-prix[hidden],.paiement-prix[hidden]{display:none}

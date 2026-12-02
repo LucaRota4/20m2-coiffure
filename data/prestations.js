@@ -3,9 +3,12 @@
    - prix: texte libre. « CHF » est ajouté automatiquement si c'est un nombre seul ou « dès N » ;
      sinon le texte est affiché tel quel ("+10 CHF", "sur devis").
    - detail: optionnel (petite ligne sous le nom).
+   - intro / paiement: lignes affichées au-dessus / en dessous de la liste des prix.
    - note: optionnel (texte sous le titre de la catégorie, utile pour une catégorie sans prix). */
 window.PRESTATIONS = {
   fictif: false,
+  intro: "Shampoing inclus dans toutes les coupes.",   // petite ligne au-dessus des prix (vide = masquée)
+  paiement: "Paiement : espèces ou Twint",             // ligne sous les prix (vide = masquée)
   categories: [
     { titre: "Coupes", items: [
       { nom: "Cheveux courts", prix: "53" },
@@ -32,7 +35,7 @@ window.PRESTATIONS = {
       { nom: "Soin normal", prix: "29" },
       { nom: "Soin Cellophane", prix: "41" }
     ]},
-    { titre: "Homme & enfant", note: "(shampoing inclus)", items: [
+    { titre: "Homme & enfant", items: [
       { nom: "Coupe homme", prix: "28" },
       { nom: "Coupe enfant jusqu'à 12 ans", prix: "25" },
       { nom: "Coupe fille entre 12 et 14 ans", prix: "43" },
