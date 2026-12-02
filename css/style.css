@@ -36,9 +36,7 @@ nav a:hover{border-color:var(--noir)}
 
 /* Hero : dégradé radial flou vers un centre taupe + grain léger */
 .hero{position:relative;min-height:min(calc(100svh - 4rem),52rem);isolation:isolate;display:grid;place-items:center;text-align:center;padding:4rem 0;overflow:hidden;
-  background:radial-gradient(ellipse 55% 60% at 50% 55%,#D2B6A0 0%,rgba(214,186,164,.7) 35%,rgba(236,217,200,0) 100%),var(--beige)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .5 0 0 0 0 .45 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  background:var(--beige)}
 .hero .logo-img{width:min(15rem,60vw);margin:0 auto 2rem}
 .hero h1{font-size:clamp(1rem,2.2vw,1.2rem);font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--noir)}
 .hero p.lead{max-width:32rem;margin:1.5rem auto 2.5rem;color:var(--noir)}
@@ -109,7 +107,7 @@ dialog#lightbox::backdrop{background:rgba(26,26,26,.92)}
 
 /* Cadre ouvert (motif du logo) */
 .cadre{position:relative;aspect-ratio:4/5;display:grid;place-items:center;text-align:center;color:var(--noir);font-size:.85rem;margin:1.2rem;
-  background:radial-gradient(circle at 50% 50%,rgba(201,171,148,.9),rgba(236,217,200,.5))}
+  background:#E2CBB8}
 .cadre::before,.cadre::after{content:"";position:absolute;width:70%;height:70%;border:1px solid var(--noir);pointer-events:none}
 .cadre::before{top:-1.2rem;left:-1.2rem;border-right:0;border-bottom:0}
 .cadre::after{bottom:-1.2rem;right:-1.2rem;border-left:0;border-top:0}
