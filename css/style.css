@@ -151,3 +151,4 @@ header.top .brand{flex:none}
 .note-prix{margin:0 0 2rem;color:var(--muted);font-size:.85rem}
 .paiement-prix{margin:3rem 0 0;padding-top:1.5rem;border-top:1px solid rgba(201,171,148,.5);font-family:var(--titres);letter-spacing:.12em;font-size:1rem}
 .note-prix[hidden],.paiement-prix[hidden]{display:none}
+.intro-galerie{max-width:34rem;margin:0 0 2.5rem;font-size:1.15rem}
