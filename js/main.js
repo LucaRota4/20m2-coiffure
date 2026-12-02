@@ -25,8 +25,9 @@
     P.categories.forEach(function (cat) {
       var col = el("div", "reveal");
       col.appendChild(el("h3", "", cat.titre));
+      if (cat.note) col.appendChild(el("p", "note-cat", cat.note));
       var ul = el("ul");
-      cat.items.forEach(function (it) {
+      (cat.items || []).forEach(function (it) {
         var li = el("li"), left = el("span", "", it.nom);
         if (it.detail) left.appendChild(el("small", "", it.detail));
         var prix = String(it.prix);
