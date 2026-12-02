@@ -32,11 +32,11 @@ window.PRESTATIONS = {
       { nom: "Soin normal", prix: "29" },
       { nom: "Soin Cellophane", prix: "41" }
     ]},
-    { titre: "Homme & enfant", items: [
+    { titre: "Homme & enfant", note: "(shampoing inclus)", items: [
       { nom: "Coupe homme", prix: "28" },
       { nom: "Coupe enfant jusqu'à 12 ans", prix: "25" },
-      { nom: "Coupe fille après 12 ans", prix: "43" },
-      { nom: "Coupe garçon après 12 ans", prix: "25" }
+      { nom: "Coupe fille entre 12 et 16 ans", prix: "43" },
+      { nom: "Coupe garçon entre 12 et 16 ans", prix: "25" }
     ]}
   ]
 };

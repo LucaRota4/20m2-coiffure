@@ -36,7 +36,7 @@ nav a:hover{border-color:var(--noir)}
 
 /* Hero : dégradé radial flou vers un centre taupe + grain léger */
 .hero{position:relative;min-height:min(calc(100svh - 4rem),52rem);isolation:isolate;display:grid;place-items:center;text-align:center;padding:4rem 0;overflow:hidden;
-  background:var(--beige)}
+  background:var(--creme)}
 .hero .logo-img{width:min(15rem,60vw);margin:0 auto 2rem}
 .hero h1{font-size:clamp(1rem,2.2vw,1.2rem);font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--noir)}
 .hero p.lead{max-width:32rem;margin:1.5rem auto 2.5rem;color:var(--noir)}
@@ -49,7 +49,8 @@ nav a:hover{border-color:var(--noir)}
 
 /* Sections */
 section{padding:clamp(4rem,9vw,7.5rem) 0}
-section.clair{background:var(--creme)}
+section{background:var(--creme)}
+main>section+section{border-top:1px solid rgba(201,171,148,.4)}
 .head{margin-bottom:3rem}
 .head .caps{display:block;margin-bottom:.9rem}
 .sep{width:3rem;height:1px;background:var(--taupe);border:0;margin:1.5rem 0 0}
@@ -107,7 +108,7 @@ dialog#lightbox::backdrop{background:rgba(26,26,26,.92)}
 
 /* Cadre ouvert (motif du logo) */
 .cadre{position:relative;aspect-ratio:4/5;display:grid;place-items:center;text-align:center;color:var(--noir);font-size:.85rem;margin:1.2rem;
-  background:#E2CBB8}
+  background:var(--beige)}
 .cadre::before,.cadre::after{content:"";position:absolute;width:70%;height:70%;border:1px solid var(--noir);pointer-events:none}
 .cadre::before{top:-1.2rem;left:-1.2rem;border-right:0;border-bottom:0}
 .cadre::after{bottom:-1.2rem;right:-1.2rem;border-left:0;border-top:0}
