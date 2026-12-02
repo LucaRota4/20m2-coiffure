@@ -86,10 +86,6 @@ footer p{margin:.3rem 0;font-size:.9rem}
 .legal h1{font-size:2.4rem;margin-bottom:2rem}
 .legal h2{font-size:1.3rem;margin:2.2rem 0 .6rem;font-weight:400}
 
-@media (max-width:720px){
-  nav ul{gap:1rem}
-  nav li.opt{display:none}
-}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .btn.insta{text-transform:none;letter-spacing:.08em;font-size:.95rem}
@@ -126,9 +122,25 @@ dialog#lightbox::backdrop{background:rgba(26,26,26,.92)}
 /* Mobile 360 px */
 @media (max-width:560px){
   .wrap{width:min(100% - 2.5rem,var(--max))}
-  nav ul{gap:1rem}
-  nav a{font-size:.68rem;letter-spacing:.16em}
   header.top .brand img{height:2.6rem;width:2.6rem}
   .btn{padding:.8rem 1.3rem;font-size:.72rem;letter-spacing:.2em}
   .hero{padding:3rem 0}
 }
+
+/* Navigation : tous les liens partout ; menu burger sous 640 px */
+.burger{display:none;background:none;border:0;padding:.7rem;cursor:pointer}
+.burger span{display:block;width:1.5rem;height:1px;background:var(--noir);margin:.4rem 0;transition:transform .25s,opacity .25s}
+header.top.open .burger span:nth-child(1){transform:translateY(.5rem) rotate(45deg)}
+header.top.open .burger span:nth-child(2){opacity:0}
+header.top.open .burger span:nth-child(3){transform:translateY(-.5rem) rotate(-45deg)}
+@media (max-width:640px){
+  .js .burger{display:block;margin-right:-.7rem}
+  .js nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--beige);border-bottom:1px solid rgba(201,171,148,.5)}
+  .js header.top.open nav{display:block}
+  .js nav ul{flex-direction:column;gap:0;padding:.5rem 1.25rem 1rem}
+  .js nav a{display:block;padding:1rem 0;font-size:.8rem;border-bottom:1px solid rgba(201,171,148,.35)}
+  .js nav li:last-child a{border-bottom:0}
+  /* sans JS : liens sur plusieurs lignes */
+  nav ul{flex-wrap:wrap;gap:.2rem 1rem;justify-content:flex-end}
+}
+@media (min-width:641px) and (max-width:820px){nav ul{gap:1.1rem}nav a{letter-spacing:.18em}}

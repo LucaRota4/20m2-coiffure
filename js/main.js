@@ -9,6 +9,15 @@
     return e;
   };
 
+  /* Menu burger (mobile) */
+  var hd = document.querySelector("header.top"), bt = hd && hd.querySelector(".burger");
+  if (bt) {
+    var toggle = function (open) { hd.classList.toggle("open", open); bt.setAttribute("aria-expanded", open); };
+    bt.addEventListener("click", function () { toggle(!hd.classList.contains("open")); });
+    hd.querySelectorAll("nav a").forEach(function (a) { a.addEventListener("click", function () { toggle(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") toggle(false); });
+  }
+
   /* Prestations */
   var P = window.PRESTATIONS, root = document.getElementById("prestations-liste");
   if (P && root) {
